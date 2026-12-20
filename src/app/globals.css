@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Light: Warm paper ledger (world: accounting ledgers, ink on paper) */
+:root {
+  --sidebar: #efe9df;
+  --background: #f7f4ee;
+  --foreground: #1f1b16;
+  --card: #fdfbf7;
+  --card-foreground: #1f1b16;
+  --popover: #fdfbf7;
+  --popover-foreground: #1f1b16;
+  --primary: #0d6e4e;
+  --primary-foreground: #fdfbf7;
+  --secondary: #efe9df;
+  --secondary-foreground: #1f1b16;
+  --muted: #efe9df;
+  --muted-foreground: #6a6258;
+  --text-secondary: #5e554a;
+  --accent: #e5efe9;
+  --accent-foreground: #0b5a40;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --warning: #9a5b13;
+  --warning-foreground: #fdfbf7;
+  --positive: #15803d;
+  --border: rgba(31, 27, 22, 0.09);
+  --input: rgba(31, 27, 22, 0.14);
+  --ring: #0d6e4e;
+  --radius: 0.75rem;
+  --chart-accent: #0d6e4e;
+  --chart-muted-1: #9b9387;
+  --chart-muted-2: #c5bdb0;
+  --chart-muted-3: #ded7cc;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark: Graphite (calm, neutral surfaces for long sessions) */
+.dark {
+  --sidebar: #0f0f10;
+  --background: #141415;
+  --foreground: #ededed;
+  --card: #19191b;
+  --card-foreground: #ededed;
+  --popover: #19191b;
+  --popover-foreground: #ededed;
+  --primary: #4cc38a;
+  --primary-foreground: #0d1a14;
+  --secondary: #232325;
+  --secondary-foreground: #ededed;
+  --muted: #232325;
+  --muted-foreground: #8c8c92;
+  --text-secondary: #a1a1a6;
+  --accent: #1d2b24;
+  --accent-foreground: #4cc38a;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --warning: #d99b42;
+  --warning-foreground: #141415;
+  --positive: #4cc38a;
+  --border: rgba(237, 237, 237, 0.08);
+  --input: rgba(237, 237, 237, 0.14);
+  --ring: #4cc38a;
+  --chart-accent: #4cc38a;
+  --chart-muted-1: #6e6e73;
+  --chart-muted-2: #48484c;
+  --chart-muted-3: #303033;
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-positive: var(--positive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft depth for light controls, flat hairline depth for dark */
+.surface-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+}
+.dark .surface-card {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

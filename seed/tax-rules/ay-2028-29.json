@@ -1,0 +1,61 @@
+{
+  "assessmentYear": "2028-29",
+  "status": "draft",
+  "effectiveFrom": "2028-07-01",
+  "effectiveTo": "2029-06-30",
+  "thresholds": {
+    "general": 450000,
+    "woman": 475000,
+    "senior": 475000,
+    "disabled": 525000,
+    "thirdGender": 525000,
+    "freedomFighter": 550000
+  },
+  "dependentAddition": 0,
+  "maxDependents": 0,
+  "nonResidentFlatRate": 30,
+  "slabs": [
+    { "upTo": 100000, "rate": 10 },
+    { "upTo": 400000, "rate": 15 },
+    { "upTo": 500000, "rate": 20 },
+    { "upTo": 2000000, "rate": 25 },
+    { "upTo": 26400000, "rate": 30 },
+    { "upTo": null, "rate": 35 }
+  ],
+  "rebate": {
+    "pctOfTaxableIncome": 3,
+    "pctOfInvestment": 15,
+    "cap": 1000000
+  },
+  "minimumTax": {
+    "dhakaChattogram": 5000,
+    "otherCityCorp": 4000,
+    "other": 3000
+  },
+  "surcharge": {
+    "enabled": true,
+    "brackets": [
+      { "minNetWealth": 40000000, "rate": 10 },
+      { "minNetWealth": 100000000, "rate": 20 },
+      { "minNetWealth": 200000000, "rate": 30 },
+      { "minNetWealth": 500000000, "rate": 35 }
+    ]
+  },
+  "exemptions": {
+    "salaryExemptionFraction": 0.3333333333,
+    "salaryExemptionCap": 450000,
+    "agriSoleSourceExemption": 200000
+  },
+  "eligibleInvestments": [
+    { "key": "dps", "label": "Deposit Pension Scheme (DPS)", "limit": 120000 },
+    { "key": "savingsCert", "label": "Government Savings Certificates (Sanchayapatra)", "limit": 500000 },
+    { "key": "lifeInsurance", "label": "Life Insurance Premium" },
+    { "key": "stocks", "label": "Listed Shares / Mutual Funds" },
+    { "key": "treasuryBond", "label": "Treasury Bonds / Govt Securities", "limit": 500000 },
+    { "key": "providentFund", "label": "Recognized Provident Fund (RPF)" },
+    { "key": "otherApproved", "label": "Other Approved Investments / Donations" }
+  ],
+  "sourceNote": "DRAFT multi-year projection (AY 2028-29; general threshold BDT 450,000; 35% top slab above BDT 30M total income). Verify against official Finance Act text before publishing.",
+  "isVerified": false,
+  "version": 1
+}
